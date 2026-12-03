@@ -70,4 +70,32 @@ public class ProdutosDAO {
 
     return lista;
 }
+    public void venderProduto(int id) {
+
+    String sql = "UPDATE produtos SET status = 'Vendido' "
+               + "WHERE id = ? AND status = 'A Venda'";
+
+    try (Connection conexao = new conectaDAO().connectDB()) {
+
+        if (conexao == null) {
+            throw new SQLException("Falha na conexão");
+        }
+
+        try (PreparedStatement stmt = conexao.prepareStatement(sql)) {
+
+            stmt.setInt(1, id);
+
+            int linhasAfetadas = stmt.executeUpdate();
+
+            if (linhasAfetadas == 0) {
+                throw new SQLException(
+                    "Produto inexistente ou já vendido");
+            }
+        }
+
+    } catch (SQLException erro) {
+        throw new RuntimeException(
+            "Erro ao vender produto", erro);
+    }
+}
 }
