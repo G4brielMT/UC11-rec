@@ -7,6 +7,7 @@
  *
  * @author Adm
  */
+import javax.swing.JOptionPane;
 public class cadastroVIEW extends javax.swing.JFrame {
 
     /**
@@ -140,16 +141,51 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
-        String status = "A Venda";
-        produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
-        produto.setStatus(status);
-        
-        ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
+       try {
+    String nome = cadastroNome.getText().trim();
+    String valor = cadastroValor.getText().trim();
+
+    if (nome.isEmpty() || valor.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+            "Preencha todos os campos!");
+        return;
+    }
+
+    int valorProduto = Integer.parseInt(valor);
+
+    if (valorProduto <= 0) {
+        JOptionPane.showMessageDialog(this,
+            "Informe um valor maior que zero!");
+        return;
+    }
+
+    ProdutosDTO produto = new ProdutosDTO();
+
+    produto.setNome(nome);
+    produto.setValor(valorProduto);
+    produto.setStatus("A Venda");
+
+    ProdutosDAO produtodao = new ProdutosDAO();
+    produtodao.cadastrarProduto(produto);
+
+    JOptionPane.showMessageDialog(this,
+        "Produto cadastrado com sucesso!");
+
+    cadastroNome.setText("");
+    cadastroValor.setText("");
+
+} catch (NumberFormatException erro) {
+
+    JOptionPane.showMessageDialog(this,
+        "Informe um valor numérico inteiro válido!");
+
+} catch (Exception erro) {
+
+    JOptionPane.showMessageDialog(this,
+        "Erro ao cadastrar produto!",
+        "Erro",
+        JOptionPane.ERROR_MESSAGE);
+}
         
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
