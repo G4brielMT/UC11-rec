@@ -98,4 +98,39 @@ public class ProdutosDAO {
             "Erro ao vender produto", erro);
     }
 }
+    public ArrayList<ProdutosDTO> listarProdutosVendidos() {
+
+    ArrayList<ProdutosDTO> lista = new ArrayList<>();
+
+    String sql = "SELECT * FROM produtos WHERE status = 'Vendido'";
+
+    try (Connection conexao = new conectaDAO().connectDB()) {
+
+        if (conexao == null) {
+            throw new SQLException("Falha na conexão");
+        }
+
+        try (PreparedStatement stmt = conexao.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+
+                ProdutosDTO produto = new ProdutosDTO();
+
+                produto.setId(rs.getInt("id"));
+                produto.setNome(rs.getString("nome"));
+                produto.setValor(rs.getInt("valor"));
+                produto.setStatus(rs.getString("status"));
+
+                lista.add(produto);
+            }
+        }
+
+    } catch (SQLException erro) {
+        throw new RuntimeException(
+            "Erro ao listar produtos vendidos", erro);
+    }
+
+    return lista;
+}
 }
